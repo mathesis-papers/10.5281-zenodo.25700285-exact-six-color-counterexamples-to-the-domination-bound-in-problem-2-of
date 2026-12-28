@@ -5,13 +5,15 @@
 An earlier rook-graph construction gave a negative answer to Problem 2 of Babu, Brešar, Lakshmanan S and Samadi (arXiv:2510.10284v1, §8, p. 17) with an unbounded ratio (K1taikuY0 with OpenAI Codex, 11 December 2026, [4, Theorem 1 and §2]). We determine the exact 2-distance mutual-visibility chromatic number for a different family. The three-vertex path times the Heawood graph requires six colors against the proposed eight. For the product of that path with two k by k arrays joined across copies by row or column agreement, the same minimum holds for k ≥ 4. The square case of the domination formula of Singh and Nozarpour gives the proposed bound 4k−4.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25700286](https://doi.org/10.5281/zenodo.25700286)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25700285](https://doi.org/10.5281/zenodo.25700285)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [babu-bresar-lakshmanan-samadi-2025-problem-2](https://mathesis-omega-research.apps.chrono-ai.fun/papers/babu-bresar-lakshmanan-samadi-2025-problem-2?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Exact six-color counterexamples to the domination bound in Problem 2 of Babu, Brešar, Lakshmanan S and Samadi. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/babu-bresar-lakshmanan-samadi-2025-problem-2?version=1
+Haobo Ma, Wenlin Zhang (2026). Exact six-color counterexamples to the domination bound in Problem 2 of Babu, Brešar, Lakshmanan S and Samadi. Mathesis, version 1. https://doi.org/10.5281/zenodo.25700286
 
 ## Statement progress
 
