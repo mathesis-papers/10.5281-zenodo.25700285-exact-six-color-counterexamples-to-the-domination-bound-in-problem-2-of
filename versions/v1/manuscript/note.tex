@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Exact six-color counterexamples to the domination bound in Problem~2 of Babu, Bre\v{s}ar, Lakshmanan S and Samadi},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Domination in graph products; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dm}{\chi_{\mu_2}}
+\newcommand{\bx}{\mathbin{\square}}
+\title{Exact six-color counterexamples to the domination bound in Problem~2 of Babu, Bre\v{s}ar, Lakshmanan S and Samadi}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\emergencystretch=2em
+An earlier rook-graph construction gave a negative answer to Problem~2 of
+Babu, Bre\v{s}ar, Lakshmanan S and Samadi (arXiv:2510.10284v1, \S8, p.~17)
+with an unbounded ratio (K1taikuY0 with OpenAI Codex, 11 December 2026,
+\cite[Theorem~1 and \S2]{r}). We determine the exact 2-distance
+mutual-visibility chromatic number for a different family. The three-vertex
+path times the Heawood graph requires six colors against the proposed eight.
+For the product of that path with two $k$ by $k$ arrays joined across copies
+by row or column agreement, the same minimum holds for $k\ge4$. The square
+case of the domination formula of Singh and Nozarpour gives the proposed bound
+$4k-4$.
+\end{abstract}
+
+\section{The question}
+Can domination replace packing in a lower bound for the number of colors?
+The obstruction is that an entire side of a bipartite graph can form one
+color class even when each vertex dominates very few vertices.
+
+We use the definitions of Babu and coauthors~\cite[\S\S1--1.1, pp.~2--3]{b}.
+In a finite simple connected graph $X$, a 2-distance mutual-visibility set
+as defined in \cite[p.~1]{c} is a set in which each pair of distinct vertices has a shortest path of
+length at most two with all internal vertices outside the set.
+Write $\mu_2(X)$ for the maximum size of such a set, $\dm(X)$ for the least number of such sets partitioning $V(X)$,
+and $\gamma(X)$ for the least number of closed neighborhoods covering
+$V(X)$. In the Cartesian product $G\bx H$, an edge changes just one
+coordinate along an edge of its factor. Thus distances add, since each
+coordinate must traverse its own distance and the two shortest paths can
+be followed in succession.
+
+Babu and coauthors~\cite[Theorem~15, p.~13]{b} prove a lower bound using the
+maximum size of a set of vertices at pairwise distance at least three.
+In that version they posed the following problem \cite[\S8, Problem~2, p.~17]{b}.
+\begin{quote}
+``Is it true that for every two connected graphs $G$ and $H$,
+\[
+ \dm(G\bx H)\geq
+ \max\{\dm(G)\gamma(H),\dm(H)\gamma(G)\}\text{?''}
+\]
+\end{quote}
+
+With a one-vertex factor the question reduces to $\dm(X)\ge\gamma(X)$
+for the other factor $X$, since both parameters of a single vertex are
+one. Already the example in \cite[Fig.~1, p.~6]{b} gives a negative
+answer. Its displayed coloring uses three colors, and three closed
+neighborhoods cover at most 15 of its 16 vertices since the maximum
+degree is four.
+
+The earlier rook-graph note~\cite{r}, developed with OpenAI Codex
+and posted by K1taikuY0, already disproves Problem~2 for two nontrivial
+factors and proves an unbounded ratio. For each prime $p$ it gives at
+most $2p$ colors on $K_2\bx(K_{p^2}\bx K_{p^2})$ against a proposed
+bound of at least $p^2$. Here we determine exact minima and optimal
+partitions for a different family.
+
+\newpage
+\section{Largest color classes}
+\begin{theorem}\label{main}
+Let $G$ be a connected graph on $m$ vertices and $H$ a connected
+bipartite graph with $n$ vertices on each side and maximum degree $d$.
+Suppose each pair of distinct vertices on the same side has a common
+neighbor. If $n\ge 2\max\{d,\mu_2(G)\}$, where $\mu_2$ denotes the
+maximum size of a 2-distance mutual-visibility set, then
+\[
+ \mu_2(G\bx H)=n,\qquad \dm(G\bx H)=2m.
+\]
+If the size inequality is strict, the unique minimum partition into
+2-distance mutual-visibility sets consists of the two sides of each
+of the $m$ copies of $H$.
+\end{theorem}
+
+\begin{proof}
+In each layer $\{g\}\times V(H)$, a whole side forms a color class
+because its pairs have common neighbors on the other side. This gives
+$2m$ classes of size $n$.
+
+Separate any class $S$ according to the side of its $H$-coordinate.
+If two different $H$-coordinates occur in one part, they are at
+distance two in $H$, so the corresponding $G$-coordinates coincide.
+Every other vertex in this part differs in its $H$-coordinate from at
+least one of the pair. Thus the entire part lies in one layer. If
+instead the $H$-coordinate is fixed, the part has size at most
+$\mu_2(G)$, since every shortest path between its vertices stays in
+that copy of $G$.
+
+If $S$ meets both sides, fix a vertex on one side. Every $H$-coordinate
+on the other side must be adjacent to its $H$-coordinate, since their
+distance in $H$ is odd and at most two. Thus a part lying in one layer
+has size at most $d$. Applying the same argument on both sides gives
+$|S|\le 2\max\{d,\mu_2(G)\}\le n$. A class meeting just one side has
+size at most $n$ by the preceding alternatives.
+
+Consequently the $2mn$ vertices require at least $2m$ classes, attaining
+the counting bound in \cite[Observation~2, p.~3]{b}. Every class in an
+optimal partition must have size $n$. Under strict inequality such a class
+can only be a whole side in a single layer.
+\end{proof}
+
+\subsection*{The three-vertex path and the Heawood graph}
+The endpoints of the path $P_3$ form one class and the middle vertex
+forms another. The whole path fails the visibility condition for its
+endpoints, so $\mu_2(P_3)=\dm(P_3)=2$. Also $\gamma(P_3)=1$.
+For $H$ as in Theorem~\ref{main} with $n\ge2$, we have $\dm(H)=2$
+by the two sides and noncompleteness.
+
+Use the cyclic model of the Heawood graph $H$ with points $p_i$ and
+lines $\ell_j$ indexed by residues modulo seven. Join $p_i$ to $\ell_j$
+when $i-j\in D=\{0,1,3\}$. The six differences of distinct elements
+of $D$ are $\pm1,\pm2,\pm3$. Thus for any two distinct points we can
+write $i-i'=a-b$ with $a,b\in D$, giving the common line
+$\ell_{i-a}=\ell_{i'-b}$. Likewise, if $j'-j=a-b$, the lines share
+$p_{j+a}=p_{j'+b}$. This also proves connectivity since each line
+has neighbors. Here $n=7$ and $d=3$.
+
+Three closed neighborhoods cover at most twelve vertices.
+The four vertices $\ell_0,\ell_1,p_5,p_6$ dominate. The first two
+see points indexed by $0,1,2,3,4$ and the last two see lines indexed
+by $2,3,4,5,6$. Hence $\gamma(H)=4$, and Theorem~\ref{main}
+gives six colors on 42 vertices, hence $6<8$.
+
+More generally, in a finite projective plane of order $q\ge2$ there
+are $q^2+q+1$ points and as many lines, with $q+1$ incidences at each
+vertex. Two points determine a line and two lines meet in a point.
+This gives the side coloring observed for degrees three through
+six in \cite[after Theorem~5.2, p.~13]{c}. Since $q^2+q+1>2(q+1)$,
+Theorem~\ref{main} gives a unique optimal partition into six classes
+for the product of $P_3$ with the incidence graph.
+Goldberg, Rajendraprasad and Mathew \cite[Theorem~5.2, p.~6]{g} give
+domination number $2q$ for the incidence graph, so the proposed bound is $4q$.
+
+\newpage
+\section{An exact gap for square arrays}
+For $k\ge2$ let $H_k$ have two copies of the cells $(i,j)$,
+$1\le i,j\le k$, with edges precisely between opposite copies in a
+common row or column. A cell in the other copy in the row of one cell
+and column of another gives a common neighbor for any two cells on the
+same side. Hence the graph is connected, with $k^2$ vertices per side
+and degree $2k-1$.
+
+The domination identity is the square case of the 2-rainbow edge
+domination formula stated by G.~Suresh Singh and H.~Nozarpour
+\cite[Theorem~2.7]{s} and Nozarpour \cite[Theorem~2.3.12]{n}.
+Label edge $ij$ of $K_{k,k}$ by the copies in which cell $(i,j)$ is
+chosen. A nonempty label covers both copies there. An empty label is
+allowed exactly when the union of the labels on adjacent edges equals
+$\{1,2\}$. The sum of label sizes is the size of the dominating set.
+
+\begin{corollary}
+For two $k$ by $k$ arrays joined across copies by row or column
+agreement, the resulting graph $H_k$ has domination number $2k-2$
+for every integer $k\ge2$. For $k\ge4$, its Cartesian product with
+the three-vertex path has 2-distance mutual-visibility chromatic number
+six and the proposed domination bound is $4k-4$.
+\end{corollary}
+
+\begin{proof}
+The diagonal construction of \cite[p.~6656]{s}, with indices $2$ and $k$
+interchanged, gives the upper bound. Choose diagonal cells $1,\ldots,k-1$ in the first array and
+$2,\ldots,k$ in the second. In each array the sole cell missed by
+the opposite choices is itself chosen.
+
+Conversely, let a dominating set select $a$ and $b$ cells in the two
+arrays. In the first array let $s$ be the smaller of the numbers of
+empty rows and empty columns, where empty means containing no chosen
+cell. Define $t$ likewise in the second.
+The intersections of $s$ empty rows with $s$ empty columns
+force all $s^2$ corresponding cells in the second array to be chosen.
+These cells occupy at most $s$ rows and $s$ columns. The second array
+must have choices in at least $k-t$ rows or at least $k-t$ columns.
+Thus $b\ge s^2+k-t-s$, even when $s=0$. Interchanging the arrays gives
+$a\ge t^2+k-s-t$, whence
+\[
+ a+b\ge 2k-2+(s-1)^2+(t-1)^2.
+\]
+For $k\ge4$, we have $k^2>2(2k-1)$. Theorem~\ref{main} now gives
+six colors, and the proposed bound is $2\gamma(H_k)=4k-4$.
+\end{proof}
+
+For every fixed connected $G$ on $m$ vertices,
+$\dm(G\bx H_k)=2m$ for all sufficiently large $k$, since
+$\mu_2(G)\le m$. The proposed bound is at least $(2k-2)\dm(G)$,
+so no positive constant multiple of it works even with $G$ fixed.
+Qualitative divergence for each fixed $G$ also follows by using disjoint
+copies of the $p$-color rook palette of K1taikuY0 with OpenAI Codex~\cite{r}
+in the $m$ layers of $G\bx(K_{p^2}\bx K_{p^2})$. This gives at most
+$mp$ colors against at least $p^2\dm(G)$ for each prime $p$.
+
+\paragraph{Verification.}
+In \href{https://github.com/the-omega-institute/trureturing/blob/623779373afa0fc1af9019fd7cdbe279c6f6e65c/D5/S3/Combinatorics/Graph/MutualVisibility/BabuProblem2Refutation.lean}{\texttt{BabuProblem2Refutation.lean}},
+\texttt{witness} gives connectedness and the values six and eight for the
+cyclic example, and \texttt{result} negates the universal inequality.
+The formal product lower bound uses seven labels separating vertices at
+distance one or two. Theorem~\ref{main}, the plane extension and the array formulas have
+written proofs. The accompanying script checks the coloring in
+\cite[Fig.~1, p.~6]{b} and the Heawood example, including the largest
+size of a set of product vertices at pairwise distance at most two.
+This result was found with trureturing, the authors' AI orchestration system;
+its Codex agents wrote the proof and the Lean formalization, and the note is
+deposited only after an independent review passes it.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{b} Saneesh Babu, Bo\v{s}tjan Bre\v{s}ar, Aparna Lakshmanan S and Babak Samadi,
+\emph{Distance mutual-visibility coloring: relations with (total) domination,
+exact distance graphs and graph products},
+\href{https://arxiv.org/pdf/2510.10284v1}{arXiv:2510.10284v1} (2025).
+Journal version in \emph{Quaestiones Mathematicae} (2026),
+\href{https://doi.org/10.2989/16073606.2026.2717535}{doi:10.2989/16073606.2026.2717535}.
+\bibitem{c} Mart\'in Cera L\'opez, Pedro Garc\'ia-V\'azquez,
+Juan Carlos Valenzuela-Tripodoro and Ismael G.~Yero,
+\emph{The $k$-distance mutual-visibility problem in graphs},
+\href{https://arxiv.org/pdf/2408.03976v1}{arXiv:2408.03976v1} (2024).
+\bibitem{g} Felix Goldberg, Deepak Rajendraprasad and Rogers Mathew,
+\emph{Domination in designs},
+\href{https://arxiv.org/pdf/1405.3436v1}{arXiv:1405.3436v1} (2014).
+\bibitem{r} \emph{Rook-graph counterexamples to a domination bound for
+distance mutual-visibility coloring}, 11 December 2026, Theorem~1 and \S2.
+\href{https://github.com/K1taikuY0/rook-product-visibility/blob/7a7855bc256a2c00c84f96a9b5568295640a49ac/rook-product-visibility.pdf}{K1taikuY0/rook-product-visibility}.
+\bibitem{s} G.~Suresh Singh and Hadis Nozarpour,
+\emph{Some Results on Domination Parameters in Graphs: A Special Reference
+to 2-Rainbow Edge Domination}, European Academic Research III(6)
+(September 2015), 6652--6661,
+\href{https://euacademic.org/UploadArticle/1963.pdf\#page=4}{Theorem~2.7, pp.~6655--6656}.
+\bibitem{n} Hadis Nozarpour,
+\emph{A Study on Some Domination Parameters in Graphs},
+PhD thesis, University of Kerala (December 2016),
+\href{https://hdl.handle.net/10603/421544}{Theorem~2.3.12, pp.~28--29}
+(Chapter~2, PDF pages 11--12).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
